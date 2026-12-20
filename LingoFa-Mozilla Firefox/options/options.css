@@ -1,0 +1,45 @@
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(135deg,#14234b 0%,#1d4f9c 70%,#2a7a2e 130%);color:#fff;padding:26px 0 22px}
+.hero-in{display:flex;align-items:center;gap:18px}
+.hero .logo{width:92px;height:92px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.hero h1{font-size:30px;line-height:1.4;display:flex;align-items:center;gap:10px}
+.hero p{margin:2px 0 0;color:#d6e2f7}
+.hero .pill{background:rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:400}
+
+.nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:13px;padding:5px 14px;border-radius:20px}
+.nav a:hover{background:var(--soft);color:var(--text)}
+
+main{padding-bottom:40px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px 22px 20px;margin-top:18px;scroll-margin-top:60px}
+.card h2{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(88,204,2,.18);flex:none}
+.block{margin-top:14px}
+.block .t{font-weight:700;margin-bottom:6px}
+.block .seg{max-width:460px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}.hero h1{font-size:24px}}
+
+.engine{border:2px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin-top:14px}
+.eh{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.eh h3{font-size:15px}
+.engine .btn{margin-top:12px}
+.inline-row{cursor:pointer;margin-top:10px}
+.usage{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+.tips{margin:10px 0;padding-inline-start:20px}
+.tips li{margin:2px 0}
+textarea{resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stats{background:var(--soft);border-radius:12px;padding:8px 14px;font-weight:700;font-size:13px;margin:10px 0 0}
+#importPaste{margin-top:10px}
+.danger-zone{border-top:1px dashed var(--line);padding-top:12px}
+
+.about-in{display:flex;gap:18px;align-items:center}
+.about-logo{width:96px;height:96px;flex:none}
+.about h3{font-size:20px}
+.makers{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{background:var(--soft);border:2px solid var(--line);border-radius:20px;padding:2px 14px;font-weight:700;font-size:13px}
+.saved{text-align:center;color:var(--ok);font-size:13px;margin:14px 0 0}

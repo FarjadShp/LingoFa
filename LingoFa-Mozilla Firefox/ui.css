@@ -1,0 +1,69 @@
+/* استایل مشترک پاپ‌آپ و صفحهٔ تنظیمات LingoFa */
+@font-face{font-family:"Vazirmatn";font-weight:400;src:url("fonts/Vazirmatn-Regular.woff2") format("woff2")}
+@font-face{font-family:"Vazirmatn";font-weight:700;src:url("fonts/Vazirmatn-Bold.woff2") format("woff2")}
+
+:root{
+  --bg:#f3f6f0;--card:#ffffff;--text:#17232e;--muted:#66737f;--line:#e1e7de;--input:#ffffff;
+  --brand:#58cc02;--brand-d:#3f9a00;--navy:#14234b;--blue:#1c6ff0;--blue-d:#1550b3;--accent:#ffa81a;
+  --danger:#d23b3b;--ok:#2b8a3e;--warn-bg:#fff3cd;--warn-text:#7a5b00;--soft:#eef4ea;
+  --shadow:0 2px 14px rgba(20,35,75,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e151b;--card:#17212a;--text:#e8eef2;--muted:#95a3af;--line:#2a3743;--input:#0f171d;--soft:#1d2a33;
+    --warn-bg:#4a3d12;--warn-text:#ffe08a;--shadow:0 2px 14px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.9}
+h1,h2,h3{margin:0;font-weight:700}
+a{color:var(--blue)}
+.muted{color:var(--muted);font-size:13px}
+.hint{color:var(--muted);font-size:12px;margin:2px 0 6px}
+[hidden]{display:none!important}
+
+/* دکمه‌ها */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--brand);box-shadow:0 3px 0 var(--brand-d);transition:transform .08s,box-shadow .08s,filter .15s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brand-d)}
+.btn.blue{background:var(--blue);box-shadow:0 3px 0 var(--blue-d)}
+.btn.blue:active{box-shadow:0 1px 0 var(--blue-d)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:none;border:2px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger{background:var(--danger);box-shadow:0 3px 0 #9a2525}
+.btn.full{width:100%}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:10px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* کلید روشن/خاموش */
+.switch{position:relative;width:46px;height:26px;display:inline-block;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .slider{position:absolute;inset:0;background:#b6c1ca;border-radius:26px;cursor:pointer;transition:.2s}
+.switch .slider:before{content:"";position:absolute;width:20px;height:20px;right:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+.slider{background:var(--brand)}
+.switch input:checked+.slider:before{transform:translateX(-20px)}
+.switch input:focus-visible+.slider{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ردیف گزینه با کلید */
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.row+.row{border-top:1px dashed var(--line)}
+.row .t{font-weight:700}
+.row .d{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* انتخاب بخشی (segmented) */
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px}
+.seg label{flex:1;margin:0}
+.seg input{position:absolute;opacity:0;width:0;height:0}
+.seg span{display:block;text-align:center;padding:6px 8px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.seg input:checked+span{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.seg input:focus-visible+span{outline:2px solid var(--blue)}
+
+/* فیلدها */
+label.f{display:block;margin:12px 0 0;font-weight:700;font-size:13px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;margin-top:5px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--input);color:var(--text);font:inherit;font-weight:400;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea:disabled{opacity:.55}
+input[dir=ltr]{text-align:left}
+
+.warn{background:var(--warn-bg);color:var(--warn-text);border-radius:12px;padding:8px 12px;font-size:13px}
+.result{min-height:1.4em;font-size:13px;white-space:pre-wrap;margin:8px 0 0}
+.ok{color:var(--ok)}.err{color:var(--danger)}
+.pill{display:inline-block;background:var(--soft);color:var(--muted);border-radius:20px;padding:1px 10px;font-size:12px}

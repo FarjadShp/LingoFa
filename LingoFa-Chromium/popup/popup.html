@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon-96.png" alt="" class="logo">
+    <div class="title">
+      <h1>LingoFa</h1>
+      <div class="muted">فارسی‌ساز دولینگو</div>
+    </div>
+    <label class="switch" title="روشن / خاموش"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+  </header>
+
+  <main>
+    <button class="btn blue full" id="retry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      تلاش دوباره برای این صفحه
+    </button>
+    <p class="result" id="retryMsg"></p>
+
+    <section>
+      <div class="lbl">موتور ترجمه</div>
+      <div class="seg" id="engineSeg">
+        <label><input type="radio" name="engine" value="google"><span>گوگل</span></label>
+        <label><input type="radio" name="engine" value="gemini"><span>Gemini</span></label>
+        <label><input type="radio" name="engine" value="custom"><span>سفارشی</span></label>
+      </div>
+      <p id="keyWarning" class="warn" hidden>برای این موتور هنوز کلید یا تنظیمات وارد نشده است.</p>
+    </section>
+
+    <section id="styleBox">
+      <div class="lbl">سبک ترجمه (هوش مصنوعی)</div>
+      <div class="seg">
+        <label><input type="radio" name="style" value="literal"><span>تحت‌اللفظی</span></label>
+        <label><input type="radio" name="style" value="fluent"><span>روان</span></label>
+      </div>
+    </section>
+
+    <section class="opts">
+      <div class="row"><div><div class="t">نمایش متن اصلی با هاور</div></div><label class="switch"><input type="checkbox" id="hoverOriginal"><span class="slider"></span></label></div>
+      <div class="row"><div><div class="t">فونت وزیرمتن</div></div><label class="switch"><input type="checkbox" id="useVazirmatn"><span class="slider"></span></label></div>
+      <div class="row" id="directRow"><div><div class="t">همیشه مستقیم از AI</div><div class="d">بدون کش و واژه‌نامه؛ مصرف API بیشتر می‌شود.</div></div><label class="switch"><input type="checkbox" id="aiDirect"><span class="slider"></span></label></div>
+    </section>
+
+    <button class="btn ghost full" id="openOptions">تنظیمات کامل، کلیدها و کش</button>
+    <p class="tip">💡 ترجمه غلط بود؟ روی آن <b>Alt+کلیک</b> کنید و ترجمهٔ درست را بنویسید.</p>
+  </main>
+
+  <footer>ساخته‌شده توسط <b>FarjadShp (Ali)</b> و <b>Claude</b></footer>
+  <script src="../compat.js"></script>
+<script src="../common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

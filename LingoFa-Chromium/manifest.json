@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "LingoFa",
+  "version": "2.1.0",
+  "minimum_chrome_version": "110",
+  "description": "فارسی‌ساز دولینگو: ترجمهٔ رابط عربی دولینگو به فارسی با گوگل رایگان یا هوش مصنوعی (Gemini و هر API سازگار با OpenAI)",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "sw.js" },
+  "action": {
+    "default_title": "LingoFa",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["https://*.duolingo.com/*"],
+      "js": ["compat.js", "common.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/Vazirmatn-Regular.woff2", "fonts/Vazirmatn-Bold.woff2"],
+      "matches": ["https://*.duolingo.com/*"]
+    }
+  ],
+  "author": "FarjadShp (Ali), Claude"
+}

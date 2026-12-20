@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تنظیمات LingoFa</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <img src="../icons/icon-128.png" alt="LingoFa" class="logo">
+    <div>
+      <h1>LingoFa <span class="pill" id="ver"></span></h1>
+      <p>رابط عربی دولینگو را به فارسی برمی‌گرداند — با گوگل رایگان یا هوش مصنوعی خودتان.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#general">عمومی</a><a href="#engines">موتورها</a><a href="#prompt">پرامپت</a><a href="#cache">کش و انتقال</a><a href="#advanced">پیشرفته</a><a href="#about">درباره</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="card" id="general">
+    <h2><span class="dot"></span>عمومی</h2>
+    <div class="row">
+      <div><div class="t">فعال بودن افزونه</div><div class="d">با خاموش کردن، متن‌های اصلی عربی برمی‌گردند.</div></div>
+      <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+    </div>
+    <div class="block">
+      <div class="t">موتور ترجمه</div>
+      <div class="seg">
+        <label><input type="radio" name="engine" value="google"><span>گوگل (رایگان)</span></label>
+        <label><input type="radio" name="engine" value="gemini"><span>Gemini</span></label>
+        <label><input type="radio" name="engine" value="custom"><span>سفارشی (OpenAI)</span></label>
+      </div>
+    </div>
+    <div class="block">
+      <div class="t">سبک ترجمه <span class="pill">فقط هوش مصنوعی</span></div>
+      <div class="seg">
+        <label><input type="radio" name="style" value="literal"><span>تحت‌اللفظی (آموزشی)</span></label>
+        <label><input type="radio" name="style" value="fluent"><span>روان</span></label>
+      </div>
+      <p class="hint">تحت‌اللفظی ترتیب واژه‌ها را حفظ می‌کند تا ساختار جمله را یاد بگیرید.</p>
+    </div>
+    <div class="row">
+      <div><div class="t">نمایش متن اصلی با هاور</div><div class="d">با نگه‌داشتن ماوس روی متن فارسی، متن عربی دیده می‌شود.</div></div>
+      <label class="switch"><input type="checkbox" id="hoverOriginal"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div><div class="t">فونت وزیرمتن برای متن فارسی</div><div class="d">روی ترجمه‌های داخل دولینگو اعمال می‌شود.</div></div>
+      <label class="switch"><input type="checkbox" id="useVazirmatn"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div><div class="t">همیشه مستقیم از AI</div><div class="d">کش و واژه‌نامه نادیده گرفته می‌شود و مصرف API بالاتر می‌رود. اصلاحات دستی شما همچنان اعمال می‌شوند.</div></div>
+      <label class="switch"><input type="checkbox" id="aiDirect"><span class="slider"></span></label>
+    </div>
+  </section>
+
+  <section class="card" id="engines">
+    <h2><span class="dot"></span>موتورها و کلیدها</h2>
+    <p class="muted">کلیدها فقط روی همین مرورگر ذخیره می‌شوند و جز به سرور همان سرویس به جایی فرستاده نمی‌شوند.</p>
+
+    <div class="engine">
+      <div class="eh"><h3>گوگل</h3><span class="pill">رایگان · بدون کلید</span></div>
+      <button class="btn blue sm" id="test-google">تست</button>
+      <p class="result" id="result-google"></p>
+    </div>
+
+    <div class="engine">
+      <div class="eh"><h3>Gemini</h3><span class="pill">Google AI Studio</span></div>
+      <label class="f">کلید API
+        <input type="password" id="key-gemini" dir="ltr" placeholder="AIza..." autocomplete="off">
+      </label>
+      <div class="grid2">
+        <label class="f">مدل
+          <input type="text" id="model-gemini" dir="ltr" list="gemini-models" autocomplete="off">
+        </label>
+        <label class="f">سقف روزانهٔ درخواست <span class="muted">(۰ = نامحدود)</span>
+          <input type="number" id="limit-gemini" min="0" dir="ltr">
+        </label>
+      </div>
+      <datalist id="gemini-models">
+        <option value="gemini-3.6-flash"></option>
+        <option value="gemini-3.5-flash-lite"></option>
+      </datalist>
+      <button class="btn blue sm" id="test-gemini">تست</button>
+      <p class="result" id="result-gemini"></p>
+    </div>
+
+    <div class="engine">
+      <div class="eh"><h3>سفارشی</h3><span class="pill">هر API سازگار با OpenAI</span></div>
+      <p class="muted">مثل OpenAI، OpenRouter، Groq، DeepSeek یا Ollama روی سیستم خودتان.</p>
+      <label class="f">آدرس API (Base URL)
+        <input type="text" id="baseurl-custom" dir="ltr" list="base-urls" placeholder="https://api.groq.com/openai/v1" autocomplete="off">
+      </label>
+      <datalist id="base-urls">
+        <option value="https://api.openai.com/v1"></option>
+        <option value="https://openrouter.ai/api/v1"></option>
+        <option value="https://api.groq.com/openai/v1"></option>
+        <option value="https://api.deepseek.com/v1"></option>
+        <option value="http://localhost:11434/v1"></option>
+      </datalist>
+      <label class="f">کلید API <span class="muted">(برای سرور محلی می‌تواند خالی باشد)</span>
+        <input type="password" id="key-custom" dir="ltr" autocomplete="off">
+      </label>
+      <div class="grid2">
+        <label class="f">مدل
+          <input type="text" id="model-custom" dir="ltr" autocomplete="off">
+        </label>
+        <label class="f">سقف روزانهٔ درخواست <span class="muted">(۰ = نامحدود)</span>
+          <input type="number" id="limit-custom" min="0" dir="ltr">
+        </label>
+      </div>
+      <button class="btn blue sm" id="test-custom">تست</button>
+      <p class="hint">بعد از وارد کردن آدرس، «تست» را بزنید؛ فایرفاکس مجوز دسترسی به آن دامنه را می‌پرسد.</p>
+      <p class="result" id="result-custom"></p>
+    </div>
+
+    <label class="row inline-row"><span class="t">نمایش کلیدها</span><span class="switch"><input type="checkbox" id="showKey"><span class="slider"></span></span></label>
+    <p class="usage" id="usageToday"></p>
+  </section>
+
+  <section class="card" id="prompt">
+    <h2><span class="dot"></span>پرامپت هوش مصنوعی</h2>
+    <p class="muted">به‌طور پیش‌فرض از پرامپت خود افزونه استفاده می‌شود: ترجمهٔ رابط دولینگو از عربی به فارسی، سبک انتخابی شما، حفظ اعداد و واژه‌های لاتین و نام‌ها، و اصطلاحات ثابت دولینگو.</p>
+    <div class="row">
+      <div><div class="t">پرامپت سفارشی به‌جای پیش‌فرض</div></div>
+      <label class="switch"><input type="checkbox" id="useCustomPrompt"><span class="slider"></span></label>
+    </div>
+    <textarea id="customPrompt" rows="5" disabled placeholder="مثلاً: لحن دوستانه و محاوره‌ای داشته باش."></textarea>
+    <ul class="muted tips">
+      <li>فقط سبک و رفتار ترجمه را توصیف کنید؛ قالب خروجی (آرایهٔ JSON هم‌طول با ورودی) خودکار به انتهای پرامپت اضافه می‌شود.</li>
+      <li>جهت ترجمه را عوض نکنید: ورودی عربی و خروجی فارسی است.</li>
+      <li>کوتاه بنویسید (۲ تا ۵ جمله). با پرامپت سفارشی، گزینهٔ «تحت‌اللفظی/روان» اثری ندارد.</li>
+    </ul>
+    <button class="btn ghost sm" id="resetPrompt">بازگشت به پرامپت پیش‌فرض</button>
+  </section>
+
+  <section class="card" id="cache">
+    <h2><span class="dot"></span>کش و انتقال</h2>
+    <p class="muted">ترجمه‌های ذخیره‌شده و اصلاحات دستی شما را می‌توانید به‌صورت فایل یا متن به مرورگر یا دستگاه دیگر ببرید. کلیدهای API هرگز در خروجی نیستند.</p>
+    <p class="stats" id="cacheStats"></p>
+
+    <div class="actions">
+      <button class="btn blue sm" id="exportFile">دانلود فایل کش</button>
+      <button class="btn ghost sm" id="exportCopy">کپی کش در کلیپ‌بورد</button>
+    </div>
+
+    <div class="block">
+      <div class="t">وارد کردن کش</div>
+      <div class="actions">
+        <button class="btn ghost sm" id="importFileBtn">انتخاب فایل…</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+      <textarea id="pasteBox" rows="3" dir="ltr" placeholder="یا متن کپی‌شدهٔ کش را اینجا بچسبانید"></textarea>
+      <button class="btn sm" id="importPaste">وارد کردن از متن</button>
+      <p class="hint">با ادغام، موارد تکراری با نسخهٔ واردشده جایگزین می‌شوند و بقیه حفظ می‌شوند.</p>
+    </div>
+    <p class="result" id="cacheMsg"></p>
+
+    <div class="block danger-zone">
+      <div class="t">بازنشانی</div>
+      <p class="muted">اگر ترجمه‌ها به‌هم ریختند، کش را پاک کنید. اصلاحات دستی شما حفظ می‌شوند.</p>
+      <button class="btn danger sm" id="resetCache">پاک کردن کش ترجمه‌ها</button>
+    </div>
+  </section>
+
+  <section class="card" id="advanced">
+    <h2><span class="dot"></span>پیشرفته</h2>
+    <div class="grid2">
+      <label class="f">حداکثر رشته در هر درخواست
+        <input type="number" id="batchSize" min="1" max="100" dir="ltr">
+      </label>
+      <label class="f">تأخیر تجمیع تغییرات (میلی‌ثانیه)
+        <input type="number" id="debounceMs" min="50" max="3000" dir="ltr">
+      </label>
+    </div>
+  </section>
+
+  <section class="card about" id="about">
+    <h2><span class="dot"></span>درباره</h2>
+    <div class="about-in">
+      <img src="../icons/icon-128.png" alt="" class="about-logo">
+      <div>
+        <h3>LingoFa</h3>
+        <p class="muted">فارسی‌ساز دولینگو برای کسانی که با رابط عربی درس می‌خوانند.</p>
+        <div class="makers">
+          <div class="t">سازندگان</div>
+          <div class="chips"><span class="chip">FarjadShp (Ali)</span><span class="chip">Claude</span></div>
+        </div>
+      </div>
+    </div>
+    <ul class="muted tips">
+      <li><b>Alt+کلیک</b> روی متن ترجمه‌شده: اصلاح دستی و ذخیرهٔ همیشگی.</li>
+      <li><b>Alt+Shift+کلیک</b> روی هر نقطه: کپی گزارش تشخیصی برای پیدا کردن بخش‌های ترجمه‌نشده.</li>
+      <li>دکمهٔ «تلاش دوباره» در پاپ‌آپ افزونه، صفحه را دوباره می‌گردد.</li>
+      <li>فونت وزیرمتن (Saber Rastikerdar) با مجوز SIL OFL.</li>
+    </ul>
+    <p class="saved" id="saveNote">تغییرات به‌صورت خودکار ذخیره می‌شوند ✓</p>
+  </section>
+</main>
+<script src="../compat.js"></script>
+<script src="../common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
